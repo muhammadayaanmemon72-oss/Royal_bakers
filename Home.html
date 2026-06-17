@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal.Bakers - Home</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+overflow-x:hidden;
+}
+
+/* NAV */
+nav{
+background:#020617;
+padding:15px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:32px;
+font-weight:bold;
+color:#fbbf24;
+}
+
+nav ul{
+display:flex;
+gap:25px;
+list-style:none;
+}
+
+nav ul li a{
+text-decoration:none;
+color:white;
+font-weight:600;
+}
+
+.icons{
+display:flex;
+gap:10px;
+font-size:22px;
+cursor:pointer;
+align-items:center;
+}
+
+.cart-count{
+background:red;
+font-size:12px;
+padding:2px 6px;
+border-radius:50%;
+}
+
+/* HERO */
+.hero{
+height:85vh;
+background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),url("https://picsum.photos/1920/1080");
+background-size:cover;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.hero h1{font-size:60px}
+.hero p{font-size:20px;margin:10px 0}
+
+.btn{
+padding:12px 25px;
+border:none;
+background:#fbbf24;
+color:black;
+border-radius:25px;
+cursor:pointer;
+font-weight:bold;
+}
+
+/* PRODUCTS */
+.products{
+padding:40px 8%;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:20px;
+}
+
+.card{
+background:#1e293b;
+border-radius:12px;
+overflow:hidden;
+}
+
+.card img{
+width:100%;
+height:180px;
+object-fit:cover;
+}
+
+.card-body{
+padding:10px;
+}
+
+.price{
+color:#fbbf24;
+font-weight:bold;
+margin:5px 0;
+}
+
+button{
+width:100%;
+padding:10px;
+border:none;
+cursor:pointer;
+border-radius:6px;
+margin-top:5px;
+font-weight:bold;
+}
+
+.add{background:#fbbf24;color:black}
+.buy{background:#22c55e;color:white}
+
+/* CART */
+.cart-panel{
+position:fixed;
+right:0;
+top:0;
+width:360px;
+height:100%;
+background:#0b1220;
+padding:15px;
+transform:translateX(100%);
+transition:.3s;
+overflow:auto;
+z-index:2000;
+}
+
+.cart-panel.active{
+transform:translateX(0);
+}
+
+.cart-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:10px;
+}
+
+.close-cart{
+font-size:22px;
+cursor:pointer;
+background:#ef4444;
+padding:5px 10px;
+border-radius:6px;
+}
+
+.cart-item{
+display:flex;
+gap:10px;
+background:#1e293b;
+padding:8px;
+margin:8px 0;
+border-radius:8px;
+align-items:center;
+}
+
+.cart-item img{
+width:55px;
+height:55px;
+object-fit:cover;
+border-radius:6px;
+}
+
+.small{
+font-size:12px;
+opacity:.8;
+}
+
+.actions{
+display:flex;
+gap:10px;
+margin-top:10px;
+}
+
+.actions button{
+width:50%;
+}
+
+/* FORM */
+.form-popup{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:#111827;
+padding:20px;
+border-radius:10px;
+width:320px;
+display:none;
+z-index:3000;
+}
+
+.form-popup input{
+width:100%;
+padding:10px;
+margin:5px 0;
+border:none;
+border-radius:5px;
+}
+
+.form-popup button{
+width:100%;
+padding:10px;
+margin-top:8px;
+border:none;
+cursor:pointer;
+font-weight:bold;
+}
+
+.send{background:#fbbf24;color:black}
+.close{background:red;color:white}
+
+</style>
+
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+
+<div class="logo">Royal.Bakers2</div>
+
+<ul>
+<li><a href="Home.html">Home</a></li>
+<li><a href="About.html">About</a></li>
+<li><a href="Contact.html">Contact</a></li>
+</ul>
+
+<div class="icons">
+<i class="fa-solid fa-cart-shopping" onclick="toggleCart()"></i>
+<span class="cart-count" id="cartCount">0</span>
+</div>
+
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<h1>Welcome To Royal.Bakers2</h1>
+<p>Fresh & Premium Bakery Experience</p>
+<button class="btn">Shop Now</button>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products"></section>
+
+<!-- CART -->
+<div class="cart-panel" id="cartPanel">
+
+<div class="cart-header">
+<h2>Cart</h2>
+<span class="close-cart" onclick="toggleCart()">✖</span>
+</div>
+
+<div id="cartItems"></div>
+
+<div class="actions">
+<button class="btn" onclick="openForm()">Purchase</button>
+<button class="btn" style="background:red" onclick="clearCart()">Remove All</button>
+</div>
+
+</div>
+
+<!-- FORM -->
+<div class="form-popup" id="formPopup">
+
+<h3>Purchase Form</h3>
+
+<input type="text" id="name" placeholder="Name">
+<input type="text" id="phone" placeholder="Phone">
+<input type="email" id="email" placeholder="Email">
+<input type="text" id="address" placeholder="Home Address">
+
+<button class="send" onclick="sendWhatsApp()">Submit Order</button>
+<button class="close" onclick="closeForm()">Close</button>
+
+</div>
+
+<script>
+
+let products=[];
+let cart={};
+
+// PRODUCTS
+for(let i=1;i<=20;i++){
+products.push({
+id:i,
+name:"Bakery Item "+i,
+price:Math.floor(Math.random()*500)+100,
+image:`https://picsum.photos/300?random=${i}`
+});
+}
+
+// RENDER PRODUCTS
+document.getElementById("products").innerHTML=
+products.map(p=>`
+<div class="card">
+
+<img src="${p.image}">
+
+<div class="card-body">
+<h3>${p.name}</h3>
+<p class="price">Rs ${p.price}</p>
+
+<button class="add" onclick="addToCart(${p.id})">Add To Cart</button>
+<button class="buy" onclick="buyNow(${p.id})">Purchase</button>
+
+</div>
+
+</div>
+`).join('');
+
+// ADD TO CART
+function addToCart(id){
+
+let p=products.find(x=>x.id===id);
+
+if(!cart[id]){
+cart[id]={...p,qty:1};
+}else{
+cart[id].qty++;
+}
+
+updateCart();
+}
+
+// UPDATE CART
+function updateCart(){
+
+let html="";
+let count=0;
+
+for(let id in cart){
+let item=cart[id];
+count+=item.qty;
+
+html+=`
+<div class="cart-item">
+<img src="${item.image}">
+<div>
+<div>${item.name}</div>
+<div class="small">Qty: ${item.qty}</div>
+<div class="small">Rs ${item.price}</div>
+</div>
+</div>`;
+}
+
+document.getElementById("cartItems").innerHTML=html;
+document.getElementById("cartCount").innerText=count;
+}
+
+// CART TOGGLE
+function toggleCart(){
+document.getElementById("cartPanel").classList.toggle("active");
+}
+
+// CLEAR CART
+function clearCart(){
+cart={};
+updateCart();
+}
+
+// BUY NOW
+function buyNow(id){
+addToCart(id);
+openForm();
+}
+
+// FORM
+function openForm(){
+document.getElementById("formPopup").style.display="block";
+}
+
+function closeForm(){
+document.getElementById("formPopup").style.display="none";
+}
+
+// WHATSAPP ORDER
+function sendWhatsApp(){
+
+let name=document.getElementById("name").value;
+let phone=document.getElementById("phone").value;
+let email=document.getElementById("email").value;
+let address=document.getElementById("address").value;
+
+let msg=`New Order:%0AName:${name}%0APhone:${phone}%0AEmail:${email}%0AAddress:${address}`;
+
+let number="0000250922770";
+
+window.open(`https://wa.me/${number}?text=${msg}`,"_blank");
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us - Pro Store</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+overflow-x:hidden;
+}
+
+/* Navbar */
+
+nav{
+background:#020617;
+padding:15px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:32px;
+font-weight:bold;
+color:#38bdf8;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:25px;
+}
+
+nav ul li a{
+text-decoration:none;
+color:white;
+font-weight:600;
+transition:.3s;
+}
+
+nav ul li a:hover{
+color:#38bdf8;
+}
+
+/* Hero */
+
+.contact-hero{
+height:50vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+background:
+linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.7)),
+url("https://picsum.photos/1920/1080?random=25");
+background-size:cover;
+background-position:center;
+}
+
+.contact-hero h1{
+font-size:65px;
+margin-bottom:10px;
+}
+
+.contact-hero p{
+font-size:20px;
+}
+
+/* Contact Section */
+
+.contact-container{
+padding:80px 8%;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+gap:40px;
+}
+
+.contact-info{
+background:#1e293b;
+padding:35px;
+border-radius:15px;
+}
+
+.contact-info h2{
+color:#38bdf8;
+margin-bottom:20px;
+}
+
+.info-box{
+display:flex;
+align-items:center;
+gap:15px;
+margin-bottom:25px;
+}
+
+.info-box i{
+font-size:24px;
+color:#38bdf8;
+}
+
+/* Form */
+
+.contact-form{
+background:#1e293b;
+padding:35px;
+border-radius:15px;
+}
+
+.contact-form h2{
+margin-bottom:20px;
+color:#38bdf8;
+}
+
+.contact-form input,
+.contact-form textarea{
+width:100%;
+padding:15px;
+margin-bottom:15px;
+border:none;
+outline:none;
+border-radius:10px;
+background:#334155;
+color:white;
+}
+
+.contact-form button{
+width:100%;
+padding:15px;
+background:#38bdf8;
+border:none;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+.contact-form button:hover{
+background:#0ea5e9;
+}
+
+/* Social */
+
+.social{
+padding:40px 8%;
+text-align:center;
+}
+
+.social h2{
+margin-bottom:25px;
+}
+
+.social-icons{
+display:flex;
+justify-content:center;
+gap:20px;
+}
+
+.social-icons a{
+width:60px;
+height:60px;
+background:#1e293b;
+display:flex;
+justify-content:center;
+align-items:center;
+border-radius:50%;
+font-size:25px;
+color:#38bdf8;
+text-decoration:none;
+transition:.3s;
+}
+
+.social-icons a:hover{
+transform:translateY(-8px);
+}
+
+/* FAQ */
+
+.faq{
+padding:60px 8%;
+}
+
+.faq h2{
+text-align:center;
+margin-bottom:30px;
+font-size:40px;
+}
+
+.faq-box{
+background:#1e293b;
+padding:20px;
+border-radius:12px;
+margin-bottom:15px;
+cursor:pointer;
+}
+
+.faq-answer{
+display:none;
+margin-top:10px;
+color:#cbd5e1;
+}
+
+/* WhatsApp */
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+width:65px;
+height:65px;
+background:#25d366;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:35px;
+color:white;
+text-decoration:none;
+box-shadow:0 0 20px rgba(0,0,0,.4);
+}
+
+/* Footer */
+
+footer{
+background:#020617;
+padding:50px 8%;
+margin-top:40px;
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.footer-box h3{
+color:#38bdf8;
+margin-bottom:15px;
+}
+
+.footer-box p{
+line-height:30px;
+}
+
+.copy{
+text-align:center;
+margin-top:25px;
+padding-top:20px;
+border-top:1px solid #334155;
+}
+
+</style>
+
+</head>
+<body>
+
+<!-- Navbar -->
+
+<nav>
+
+<div class="logo">PRO STORE</div>
+
+<ul>
+<li><a href="Home.html">Home</a></li>
+<li><a href="About.html">About</a></li>
+<li><a href="Contact.html">Contact</a></li>
+
+</ul>
+
+</nav>
+
+<!-- Hero -->
+
+<section class="contact-hero">
+
+<h1>Contact Us</h1>
+
+<p>We're Always Ready To Help You</p>
+
+</section>
+
+<!-- Contact Section -->
+
+<section class="contact-container">
+
+<div class="contact-info">
+
+<h2>Get In Touch</h2>
+
+<div class="info-box">
+<i class="fas fa-location-dot"></i>
+<span>Karachi, Pakistan</span>
+</div>
+
+<div class="info-box">
+<i class="fas fa-phone"></i>
+<span>+92 300 1234567</span>
+</div>
+
+<div class="info-box">
+<i class="fas fa-envelope"></i>
+<span>support@prostore.com</span>
+</div>
+
+<div class="info-box">
+<i class="fas fa-clock"></i>
+<span>Mon - Sun : 24/7 Support</span>
+</div>
+
+</div>
+
+<div class="contact-form">
+
+<h2>Send Message</h2>
+
+<form onsubmit="sendMessage(event)">
+
+<input type="text" placeholder="Your Name" required>
+
+<input type="email" placeholder="Your Email" required>
+
+<input type="text" placeholder="Subject" required>
+
+<textarea rows="6" placeholder="Your Message" required></textarea>
+
+<button type="submit">
+Send Message
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+<!-- Social -->
+
+<section class="social">
+
+<h2>Follow Us</h2>
+
+<div class="social-icons">
+
+<a href="#"><i class="fab fa-facebook-f"></i></a>
+
+<a href="#"><i class="fab fa-instagram"></i></a>
+
+<a href="#"><i class="fab fa-twitter"></i></a>
+
+<a href="#"><i class="fab fa-youtube"></i></a>
+
+</div>
+
+</section>
+
+<!-- FAQ -->
+
+<section class="faq">
+
+<h2>Frequently Asked Questions</h2>
+
+<div class="faq-box" onclick="toggleFaq(this)">
+<h3>How Long Is Delivery?</h3>
+<div class="faq-answer">
+Delivery usually takes 2 to 5 business days.
+</div>
+</div>
+
+<div class="faq-box" onclick="toggleFaq(this)">
+<h3>Do You Offer Cash On Delivery?</h3>
+<div class="faq-answer">
+Yes, Cash On Delivery is available in most cities.
+</div>
+</div>
+
+<div class="faq-box" onclick="toggleFaq(this)">
+<h3>Can I Return Products?</h3>
+<div class="faq-answer">
+Yes, products can be returned according to our return policy.
+</div>
+</div>
+
+</section>
+
+<!-- WhatsApp -->
+
+<a href="https://wa.me/923001234567" class="whatsapp">
+<i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Footer -->
+
+<footer>
+
+<div class="footer-grid">
+
+<div class="footer-box">
+<h3>About Pro Store</h3>
+<p>Pakistan's Modern E-Commerce Platform.</p>
+</div>
+
+<div class="footer-box">
+<h3>Quick Links</h3>
+<p>Home</p>
+<p>About</p>
+<p>Contact</p>
+<p>Shop</p>
+</div>
+
+<div class="footer-box">
+<h3>Support</h3>
+<p>24/7 Customer Support</p>
+<p>Secure Payments</p>
+<p>Fast Delivery</p>
+</div>
+
+</div>
+
+<div class="copy">
+© 2026 Pro Store | All Rights Reserved
+</div>
+
+</footer>
+
+<script>
+
+function sendMessage(e){
+
+e.preventDefault();
+
+alert("Thank You! Your Message Has Been Sent Successfully.");
+
+}
+
+function toggleFaq(element){
+
+const answer = element.querySelector(".faq-answer");
+
+if(answer.style.display === "block"){
+answer.style.display = "none";
+}else{
+answer.style.display = "block";
+}
+
+}
+
+</script>
+
+</body>
+</html>
